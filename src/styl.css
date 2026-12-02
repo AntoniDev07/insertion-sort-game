@@ -1,0 +1,405 @@
+/* ────────────────────────────────────────────────────────────────────
+   styl.css — oprawa graficzna gry.
+   Jasny, przyjazny motyw, responsywny układ, animacje CSS dla podpisu,
+   podświetlonej linii pseudokodu i ekranu końcowego.
+   ──────────────────────────────────────────────────────────────────── */
+
+:root {
+  --panel: #ffffff;
+  --tekst: #0f172a;
+  --przygaszony: #475569;
+  --niebieski: #2563eb;
+  --fiolet: #7c3aed;
+  --czerwony: #dc2626;
+  --cien: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(160deg, #e0e7ff 0%, #fce7f3 100%);
+  background-attachment: fixed;
+  color: var(--tekst);
+}
+
+.app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Nagłówek ─────────────────────────────────────────────────── */
+.naglowek h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  text-align: center;
+}
+
+.podtytul {
+  text-align: center;
+  margin: 6px auto 0;
+  max-width: 720px;
+  color: var(--przygaszony);
+  font-size: 0.98rem;
+}
+
+/* ── Panele ───────────────────────────────────────────────────── */
+.panel {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: var(--cien);
+}
+
+.sterowanie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+  justify-content: center;
+}
+
+.grupa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grupa label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--przygaszony);
+}
+
+select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  font-weight: 600;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+select:focus,
+input[type='range']:focus {
+  outline: 2px solid var(--niebieski);
+}
+
+/* ── Przyciski ────────────────────────────────────────────────── */
+.przycisk {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #e2e8f0;
+  color: var(--tekst);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.przycisk:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+}
+
+.przycisk:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.przycisk:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.przycisk.glowny {
+  background: var(--niebieski);
+  color: #fff;
+}
+
+.przycisk.fioletowy {
+  background: var(--fiolet);
+  color: #fff;
+}
+
+.przycisk.stop {
+  background: var(--czerwony);
+  color: #fff;
+}
+
+.przycisk.maly {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+}
+
+input[type='range'] {
+  accent-color: var(--fiolet);
+  width: 140px;
+}
+
+/* ── Statystyki (liczniki punktów) ────────────────────────────── */
+.statystyki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.odcinek {
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 6px 14px;
+  box-shadow: var(--cien);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--przygaszony);
+}
+
+.odcinek b {
+  color: var(--niebieski);
+}
+
+.odcinek.cel {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.odcinek.cel b {
+  color: #059669;
+}
+
+/* ── Plansza (canvas) ─────────────────────────────────────────── */
+.plansza-kontener {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: var(--cien);
+}
+
+.plansza-kontener canvas {
+  display: block;
+  width: 100%;
+  height: 240px;
+  touch-action: none; /* ważne dla przeciągania na ekranie dotykowym */
+  border-radius: 12px;
+  cursor: grab;
+}
+
+/* ── Podpis dydaktyczny ───────────────────────────────────────── */
+.podpis {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.98rem;
+  text-align: center;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pojaw 0.25s ease;
+}
+
+@keyframes pojaw {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Panel dolny: pseudokod + wyjaśnienie ─────────────────────── */
+.panel-dol {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.pseudokod h3,
+.wyjasnienie h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.pseudokod pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.linia {
+  padding: 3px 8px;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  white-space: pre-wrap;
+  transition: background 0.2s ease;
+}
+
+.linia .numer {
+  color: #94a3b8;
+  display: inline-block;
+  width: 1.6em;
+  user-select: none;
+}
+
+.linia.aktywna {
+  background: #fef9c3;
+  border-left-color: #eab308;
+  font-weight: 700;
+  animation: migniecie 0.5s ease;
+}
+
+@keyframes migniecie {
+  0% {
+    background: #fde047;
+  }
+  100% {
+    background: #fef9c3;
+  }
+}
+
+.wyjasnienie p {
+  margin: 0 0 10px;
+  color: var(--przygaszony);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+/* ── Ekran końcowy (nakładka) ─────────────────────────────────── */
+.nakladka {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.ekran-koncowy {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px 28px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  animation: wskocz 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes wskocz {
+  from {
+    transform: scale(0.7) translateY(30px);
+    opacity: 0;
+  }
+}
+
+.ekran-koncowy h2 {
+  margin: 0 0 8px;
+}
+
+.gwiazdki span {
+  font-size: 2.6rem;
+  color: #cbd5e1;
+  margin: 0 4px;
+}
+
+.gwiazdki span.pelna {
+  color: #f59e0b;
+  text-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+  animation: wskocz 0.5s ease backwards;
+}
+
+.gwiazdki span.pelna:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.gwiazdki span.pelna:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.ocena {
+  color: var(--przygaszony);
+  margin: 8px 0;
+}
+
+.info-auto {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tabela-wynikow {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+.tabela-wynikow td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.tabela-wynikow td:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+
+.tabela-wynikow small {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.info-minimum {
+  color: var(--przygaszony);
+  font-size: 0.88rem;
+}
+
+.przyciski {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* ── Responsywność ────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .panel-dol {
+    grid-template-columns: 1fr;
+  }
+
+  .plansza-kontener canvas {
+    height: 210px;
+  }
+
+  .sterowanie {
+    gap: 8px 14px;
+  }
+
+  input[type='range'] {
+    width: 110px;
+  }
+}
